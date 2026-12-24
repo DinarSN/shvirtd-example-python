@@ -1,0 +1,26 @@
+include:
+  - proxy.yaml
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    image: shvirtd-example-python-web
+    restart: always
+    networks:
+      backend:
+        ipv4_address: 172.20.0.5
+    environment:
+      DB_HOST: 172.20.0.3
+      DB_USER: app
+      DB_PASSWORD: QwErTy1234
+      DB_NAME: virtd
+
+  db:
+    image: mysql:8
+    restart: always
+    env_file: .env
+    networks:
+      backend:
+        ipv4_address: 172.20.0.3
