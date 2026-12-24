@@ -1,0 +1,249 @@
+[
+    {
+        "Id": "88bb4d075e0ea635ec5ead312eaf1f35361981d6a04fd4a72d87b89e49057e63",
+        "Created": "2026-12-24T16:54:16.927781758Z",
+        "Path": "uvicorn",
+        "Args": [
+            "main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "5000"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 9488,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-24T17:07:17.588347111Z",
+            "FinishedAt": "2026-12-24T17:07:17.508644629Z"
+        },
+        "Image": "sha256:a6be8a4b278ed3e728dfc55f11de58e143ccc4ef2cd0418c1966197243940c51",
+        "ResolvConfPath": "/var/lib/docker/containers/88bb4d075e0ea635ec5ead312eaf1f35361981d6a04fd4a72d87b89e49057e63/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/88bb4d075e0ea635ec5ead312eaf1f35361981d6a04fd4a72d87b89e49057e63/hostname",
+        "HostsPath": "/var/lib/docker/containers/88bb4d075e0ea635ec5ead312eaf1f35361981d6a04fd4a72d87b89e49057e63/hosts",
+        "LogPath": "/var/lib/docker/containers/88bb4d075e0ea635ec5ead312eaf1f35361981d6a04fd4a72d87b89e49057e63/88bb4d075e0ea635ec5ead312eaf1f35361981d6a04fd4a72d87b89e49057e63-json.log",
+        "Name": "/shvirtd-example-python-web-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "shvirtd-example-python_backend",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "always",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware",
+                "/sys/devices/system/cpu/cpu0/thermal_throttle",
+                "/sys/devices/system/cpu/cpu1/thermal_throttle",
+                "/sys/devices/system/cpu/cpu2/thermal_throttle",
+                "/sys/devices/system/cpu/cpu3/thermal_throttle",
+                "/sys/devices/system/cpu/cpu4/thermal_throttle",
+                "/sys/devices/system/cpu/cpu5/thermal_throttle",
+                "/sys/devices/system/cpu/cpu6/thermal_throttle",
+                "/sys/devices/system/cpu/cpu7/thermal_throttle",
+                "/sys/devices/system/cpu/cpu8/thermal_throttle",
+                "/sys/devices/system/cpu/cpu9/thermal_throttle",
+                "/sys/devices/system/cpu/cpu10/thermal_throttle",
+                "/sys/devices/system/cpu/cpu11/thermal_throttle",
+                "/sys/devices/system/cpu/cpu12/thermal_throttle",
+                "/sys/devices/system/cpu/cpu13/thermal_throttle"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "88bb4d075e0e",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "5000/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "DB_HOST=172.20.0.3",
+                "DB_NAME=virtd",
+                "DB_PASSWORD=QwErTy1234",
+                "DB_USER=app",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=E3FF2839C048B25C084DEBE9B26995E310250568",
+                "PYTHON_VERSION=3.9.25",
+                "PYTHON_SHA256=00e07d7c0f2f0cc002432d1ee84d2a40dae404a99303e3f97701c10966c91834"
+            ],
+            "Cmd": [
+                "uvicorn",
+                "main:app",
+                "--host",
+                "0.0.0.0",
+                "--port",
+                "5000"
+            ],
+            "Image": "shvirtd-example-python-web",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "6c12f594425c02717194e554e492c3cb2ec7d1cc61112b82871912c4852cee45",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:645d004f72e553ec30c1dfdb66c4c7de62ec805e72161073c7c50c1a4b8103b7",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "shvirtd-example-python",
+                "com.docker.compose.project.config_files": "/home/langes/shvirtd-example-python/compose.yaml",
+                "com.docker.compose.project.working_dir": "/home/langes/shvirtd-example-python",
+                "com.docker.compose.replace": "web-1",
+                "com.docker.compose.service": "web",
+                "com.docker.compose.version": "5.8.1"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "697448866e7ae4f68f33c4dbc9582ad7e6b758fb1c5609bff2f3952606de4a70",
+            "SandboxKey": "/var/run/docker/netns/697448866e7a",
+            "Ports": {
+                "5000/tcp": null
+            },
+            "Networks": {
+                "shvirtd-example-python_backend": {
+                    "IPAMConfig": {
+                        "IPv4Address": "172.20.0.5"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "shvirtd-example-python-web-1",
+                        "web"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "0a6d50926046dc53dda31b6248cbfcecf3689eee276966a96246e503f1a33c3d",
+                    "EndpointID": "dfec2a729a6d8c43fca41455968c5bfa3e7915f6a7abfd36005273f329db02f1",
+                    "Gateway": "172.20.0.1",
+                    "IPAddress": "172.20.0.5",
+                    "MacAddress": "8e:51:90:ef:48:58",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "shvirtd-example-python-web-1",
+                        "web",
+                        "88bb4d075e0e"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:645d004f72e553ec30c1dfdb66c4c7de62ec805e72161073c7c50c1a4b8103b7",
+            "size": 1814,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

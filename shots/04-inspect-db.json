@@ -1,0 +1,279 @@
+[
+    {
+        "Id": "c6ac8b84f168752cbf9db92c2e8c24dc638266e404836a0a781796b80c653d61",
+        "Created": "2026-12-24T16:54:16.937398435Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "mysqld"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 9651,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-24T17:07:18.80373872Z",
+            "FinishedAt": "2026-12-24T17:07:18.728132501Z"
+        },
+        "Image": "sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea",
+        "ResolvConfPath": "/var/lib/docker/containers/c6ac8b84f168752cbf9db92c2e8c24dc638266e404836a0a781796b80c653d61/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/c6ac8b84f168752cbf9db92c2e8c24dc638266e404836a0a781796b80c653d61/hostname",
+        "HostsPath": "/var/lib/docker/containers/c6ac8b84f168752cbf9db92c2e8c24dc638266e404836a0a781796b80c653d61/hosts",
+        "LogPath": "/var/lib/docker/containers/c6ac8b84f168752cbf9db92c2e8c24dc638266e404836a0a781796b80c653d61/c6ac8b84f168752cbf9db92c2e8c24dc638266e404836a0a781796b80c653d61-json.log",
+        "Name": "/shvirtd-example-python-db-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "shvirtd-example-python_backend",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "always",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "volume",
+                    "Source": "shvirtd-example-python_mysql_data",
+                    "Target": "/var/lib/mysql"
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware",
+                "/sys/devices/system/cpu/cpu0/thermal_throttle",
+                "/sys/devices/system/cpu/cpu1/thermal_throttle",
+                "/sys/devices/system/cpu/cpu2/thermal_throttle",
+                "/sys/devices/system/cpu/cpu3/thermal_throttle",
+                "/sys/devices/system/cpu/cpu4/thermal_throttle",
+                "/sys/devices/system/cpu/cpu5/thermal_throttle",
+                "/sys/devices/system/cpu/cpu6/thermal_throttle",
+                "/sys/devices/system/cpu/cpu7/thermal_throttle",
+                "/sys/devices/system/cpu/cpu8/thermal_throttle",
+                "/sys/devices/system/cpu/cpu9/thermal_throttle",
+                "/sys/devices/system/cpu/cpu10/thermal_throttle",
+                "/sys/devices/system/cpu/cpu11/thermal_throttle",
+                "/sys/devices/system/cpu/cpu12/thermal_throttle",
+                "/sys/devices/system/cpu/cpu13/thermal_throttle"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "shvirtd-example-python_mysql_data",
+                "Source": "/var/lib/docker/volumes/shvirtd-example-python_mysql_data/_data",
+                "Destination": "/var/lib/mysql",
+                "Driver": "local",
+                "Mode": "z",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "c6ac8b84f168",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "3306/tcp": {},
+                "33060/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "DB_HOST=172.20.0.10",
+                "DB_NAME=virtd",
+                "DB_PASSWORD=QwErTy1234",
+                "DB_TABLE=requests",
+                "DB_USER=app",
+                "MYSQL_DATABASE=virtd",
+                "MYSQL_PASSWORD=QwErTy1234",
+                "MYSQL_ROOT_PASSWORD=YtReWq4321",
+                "MYSQL_USER=app",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GOSU_VERSION=1.19",
+                "MYSQL_MAJOR=8.4",
+                "MYSQL_VERSION=8.4.13.1-1.el9",
+                "MYSQL_SHELL_VERSION=8.4.10-1.el9"
+            ],
+            "Cmd": [
+                "mysqld"
+            ],
+            "Image": "mysql:8",
+            "Volumes": {
+                "/var/lib/mysql": {}
+            },
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "2ecad9b8cd8775df448e903d8f0d55c5a3ceb58c82284c44cdb649e834776123",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:5f6879400661ce93f2d9080c9855cb8b3e2a65b1a509986abb21e78f44268b00",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "shvirtd-example-python",
+                "com.docker.compose.project.config_files": "/home/langes/shvirtd-example-python/compose.yaml",
+                "com.docker.compose.project.working_dir": "/home/langes/shvirtd-example-python",
+                "com.docker.compose.replace": "db-1",
+                "com.docker.compose.service": "db",
+                "com.docker.compose.version": "5.8.1"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "84a38a1c6ff40685c3f21e1b96d44bafce4ad1ff8e1b774dd5bf68a509333b06",
+            "SandboxKey": "/var/run/docker/netns/84a38a1c6ff4",
+            "Ports": {
+                "3306/tcp": null,
+                "33060/tcp": null
+            },
+            "Networks": {
+                "shvirtd-example-python_backend": {
+                    "IPAMConfig": {
+                        "IPv4Address": "172.20.0.3"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "shvirtd-example-python-db-1",
+                        "db"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "0a6d50926046dc53dda31b6248cbfcecf3689eee276966a96246e503f1a33c3d",
+                    "EndpointID": "1a37527b197a5f6ec953040083945e6ccaf2119d3f7d30bbb5412ac5ff87b696",
+                    "Gateway": "172.20.0.1",
+                    "IPAddress": "172.20.0.3",
+                    "MacAddress": "92:d8:48:87:4e:8a",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "shvirtd-example-python-db-1",
+                        "db",
+                        "c6ac8b84f168"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:5f6879400661ce93f2d9080c9855cb8b3e2a65b1a509986abb21e78f44268b00",
+            "size": 2859,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:c612cf911dc9253b49b75fa146ca9a6f8ecd8b8532d0baea67206b9392d90843",
+                "org.opencontainers.image.base.name": "oraclelinux:9-slim",
+                "org.opencontainers.image.created": "2026-12-22T02:10:16Z",
+                "org.opencontainers.image.revision": "b5f66ae30918ed92c170f6c9ba5dd662fccbe66c",
+                "org.opencontainers.image.source": "https://github.com/docker-library/mysql.git#b5f66ae30918ed92c170f6c9ba5dd662fccbe66c:8.4",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/mysql",
+                "org.opencontainers.image.version": "8.4.13.1"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
