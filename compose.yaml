@@ -18,9 +18,16 @@ services:
       DB_NAME: virtd
 
   db:
+    iservices:
+  db:
     image: mysql:8
     restart: always
     env_file: .env
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     networks:
       backend:
         ipv4_address: 172.20.0.3
