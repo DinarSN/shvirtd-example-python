@@ -1,44 +1,26 @@
-include:
-  - proxy.yaml
-
 services:
-  web:
-    build:
-      context: .
-      dockerfile: Dockerfile.python
-    image: shvirtd-example-python-web
-    restart: always
-    networks:
-      backend:
-        ipv4_address: 172.20.0.5
-    environment:
-      DB_HOST: db
-      DB_PORT: ${DB_PORT}
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      DB_NAME: ${DB_NAME}
 
-  db:
-    image: mysql:8
+  reverse-proxy:
+    image: haproxy:2.4
     restart: always
-    env_file: .env
-    environment:
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    volumes:
-      - db-data:/var/lib/mysql
     networks:
-      backend:
-        ipv4_address: 172.20.0.3
+        backend: {}
+    ports:
+    - "127.0.0.1:8080:8080"
+    volumes:
+    - ./haproxy/reverse/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
+  ingress-proxy:
+    image: nginx:latest
+    restart: always
+    network_mode: host
+    volumes:
+    - ./nginx/ingress/default.conf:/etc/nginx/conf.d/default.conf:rw
+    - ./nginx/ingress/nginx.conf:/etc/nginx/nginx.conf:rw
 
 networks:
   backend:
     driver: bridge
     ipam:
-      config:
-        - subnet: 172.20.0.0/24
-
-volumes:
-  db-data:
+     config:
+       - subnet: 172.20.0.0/24
