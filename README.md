@@ -1,47 +1,60 @@
 # 05-virt-04-docker-in-practice
 
-Домашнее задание по Docker: приложение на FastAPI, база MySQL, два прокси (nginx и haproxy), запуск через Docker Compose.
+Homework on Docker: FastAPI app, MySQL database, two proxies (nginx and haproxy), launched via Docker Compose.
 
-## Состав стека
+## Stack composition
 
-- **web** — приложение на FastAPI (образ собирается локально), пишет запросы в БД;
-- **db** — MySQL 8.0, таблица `requests`, принимает подключения только из внутренней сети;
-- **reverse-proxy** — nginx, проксирует web по внутренней сети (8080/tcp);
-- **ingress-proxy** — haproxy, единственная точка входа извне: 8090 -> 8080.
+| Service | Description |
+|---|---|
+| web | FastAPI application (image built locally), writes each request to the DB |
+| db | MySQL 8.0, table `requests`, accepts connections only from the internal network |
+| reverse-proxy | nginx, proxies web over the internal network (8080/tcp) |
+| ingress-proxy | haproxy, the only entry point from outside: 8090 -> 8080 |
 
-## Запуск
+## Launch
 
 ```bash
-cd ~/shvirtd-example-python
 docker compose -f compose.yaml -f proxy.yaml up -d --build
 ```
 
-## Проверка
+## Verification
 
 ```bash
 curl http://localhost:8090/
 # TIME: ..., IP: 127.0.0.1
 ```
 
-Запись в БД (IP клиента фиксируется через заголовок `X-Forwarded-For`):
+DB record (client IP is captured via the X-Forwarded-For header):
 
 ```bash
 docker compose exec db mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "SELECT * FROM requests;"
 ```
 
-Дампы `docker inspect` контейнеров db и web — в `shots/05-inspect-db.json` и `shots/05-inspect-web.json`.
+docker inspect dumps of the db and web containers: `shots/05-inspect-db.json` and `shots/05-inspect-web.json`.
 
-## Задача 6 — извлечение бинарника terraform через dive и docker save
+### Stack screenshots
 
-Ход работы:
+![Docker Compose version](shots/00-compose-version.png)
+
+![Image build and stack up](shots/01-build.png)
+
+![docker compose ps](shots/02-compose-ps.png)
+
+![curl through port 8090](shots/03-curl-8090.png)
+
+![DB records](shots/04-db-record.png)
+
+## Task 6 — extracting the terraform binary with dive and docker save
+
+Steps:
 
 ```bash
 docker pull hashicorp/terraform:latest
 ```
 
-Слой с бинарником найден через `dive hashicorp/terraform:latest` — слой `COPY dist/linux/amd64/terraform /bin/terraform` (130 МБ). В переменных сборки слоя видна версия `PRODUCT_VERSION=1.17.3`.
+The binary layer was located with `dive hashicorp/terraform:latest` — layer `COPY dist/linux/amd64/terraform /bin/terraform` (130 MB). The build-arg `PRODUCT_VERSION=1.17.3` is visible in the layer details.
 
-Образ сохранён и распакован:
+The image was saved and unpacked:
 
 ```bash
 cd ~/tf
@@ -50,7 +63,7 @@ tar -xf terraform-image.tar
 cat manifest.json
 ```
 
-Из `manifest.json` взят последний слой списка `Layers` (верхний слой, тот самый, с COPY), и из него распакован бинарник:
+The last entry of the Layers list in manifest.json (the topmost layer, the one with the COPY) was taken, and the binary was unpacked from it:
 
 ```bash
 tar -xf blobs/sha256/801d78587f4bfbcf7626ec0e99b9630ed53863ebf77ebfb40cbddeb3ebd54bbf bin/terraform
@@ -59,36 +72,27 @@ chmod +x bin/terraform
 # Terraform v1.17.3 on linux_amd64
 ```
 
-Контрольная сумма извлечённого бинарника:
+Checksum of the extracted binary:
 
 ```bash
-sha256sum ~/tf/bin/terraform > ~/virtd-homeworks/05-virt-04-docker-in-practice/shots/terraform.sha256
+sha256sum ~/tf/bin/terraform > shots/terraform.sha256
 ```
 
-Сам бинарник в репозиторий не включён: 123 МБ превышают лимит GitHub в 100 МБ. Копия хранится локально в `~/tf/bin/terraform`.
+The binary itself is not included in the repository: 123 MB exceeds the GitHub 100 MB limit. A local copy is stored in `~/tf/bin/terraform`.
 
-## Приложения: снимки
+### Task 6 screenshots
 
-**Основной стек:**
+![dive layer with terraform binary](shots/06-dive-layer.png)
 
-- `00-compose-version.png` — версия Docker Compose (v5.8.1)
-- `01-build.png` — сборка образа web и запуск стека (`docker compose up -d`), первый успешный curl
-- `02-compose-ps.png` — статус контейнеров: db, ingress-proxy, reverse-proxy, web — все Up
-- `03-curl-8090.png` — ответ приложения `TIME: ..., IP: 127.0.0.1` через порт 8090
-- `04-db-record.png` — записи в таблице `requests` (MySQL), IP фиксируется через X-Forwarded-For
-- `05-inspect-db.json`, `05-inspect-web.json` — дампы `docker inspect` контейнеров db и web
+![docker save and unpack](shots/07-docker-save-unpack.png)
 
-**Задача 6 — извлечение бинарника terraform через dive и docker save:**
+![terraform version](shots/08-terraform-version.png)
 
-- `06-dive-layer.png` — в dive найден слой `COPY dist/linux/amd64/terraform /bin/terraform` (130 МБ), файл виден в дереве слоёв
-- `07-docker-save-unpack.png` — образ сохранён (`docker save -o terraform-image.tar`) и распакован; из `manifest.json` взят последний слой списка `Layers` (`blobs/sha256/801d78...`) и из него извлечён `bin/terraform`
-- `08-terraform-version.png` — извлечённый бинарник запускается: `Terraform v1.17.3 on linux_amd64` (совпадает с `PRODUCT_VERSION=1.17.3` из переменных сборки в dive)
-- `09-terraform-sha256.png` — контрольная сумма извлечённого бинарника (файл `terraform.sha256`)
+![terraform checksum](shots/09-terraform-sha256.png)
 
-## Команды для сдачи
+## Submission commands
 
 ```bash
-cd ~/virtd-homeworks/05-virt-04-docker-in-practice
 git add shots/ README.md
 git commit -m "docs: task6 snapshots, checksum, README section"
 git push
